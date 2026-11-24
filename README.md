@@ -27,7 +27,7 @@ The same tests run automatically on GitHub after every push (see the **Actions**
 ## Contact form
 Create a file named `.env` (it is not uploaded to GitHub):
 ```
-VITE_WEB3FORMS_KEY=your-access-key
+VITE_FORMSPREE_ID=your-form-id
 ```
 
 See `PLAN.md` for what's done and what's next.

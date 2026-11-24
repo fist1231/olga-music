@@ -5,11 +5,8 @@ import "./ContactForm.css";
 
 const FIELD_ORDER = ["name", "email", "phone"];
 
-export const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-
-// Booking / question form, delivered by email through Web3Forms.
-// `accessKey` defaults to the site setting; tests pass their own.
-export default function ContactForm({ accessKey = studio.web3formsKey }) {
+// Booking / question form. `formspreeId` defaults to the site setting; tests pass their own.
+export default function ContactForm({ formspreeId = studio.formspreeId }) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [errors, setErrors] = useState({});
 
@@ -24,25 +21,18 @@ export default function ContactForm({ accessKey = studio.web3formsKey }) {
       form.querySelector(`[name="${first}"]`)?.focus();
       return;
     }
-    if (data.get("botcheck")) return; // hidden spam trap: only bots tick it
-    if (!accessKey) {
+    if (!formspreeId) {
       setStatus("unconfigured");
       return;
     }
-    data.delete("botcheck");
-    data.append("access_key", accessKey);
-    data.append("subject", `New message from ${data.get("name")} — piano studio website`);
-    data.append("from_name", "Olga Tislina Piano Studio website");
-    data.append("replyto", data.get("email"));
     setStatus("sending");
     try {
-      const res = await fetch(WEB3FORMS_URL, {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
       });
-      const json = await res.json().catch(() => ({}));
-      setStatus(res.ok && json.success !== false ? "sent" : "error");
+      setStatus(res.ok ? "sent" : "error");
     } catch {
       setStatus("error");
     }
@@ -87,8 +77,6 @@ export default function ContactForm({ accessKey = studio.web3formsKey }) {
           ))}
         </fieldset>
       </div>
-      {/* Spam trap: hidden from people, bots fill it in. */}
-      <input type="checkbox" name="botcheck" className="visually-hidden" tabIndex={-1} aria-hidden="true" />
       <Field
         label="Message (optional)"
         name="message"

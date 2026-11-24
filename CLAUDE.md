@@ -38,8 +38,8 @@ art site (`../Olga_Website`), even though both use the same stack. See PLAN.md f
 
 ## Tests (keep them green; add tests with new features)
 - Unit (Vitest + Testing Library, `src/**/*.test.{js,jsx}`): music math, data consistency, form validation,
-  tuition toggle, contact form (pass `accessKey` as a prop), mini keyboard (pass a fake `play`).
-- Browser (Playwright, `e2e/`): runs on the production build with a dummy `VITE_WEB3FORMS_KEY`; intercepts Web3Forms.
+  tuition toggle, contact form (pass `formspreeId` as a prop), mini keyboard (pass a fake `play`).
+- Browser (Playwright, `e2e/`): runs on the production build with a dummy `VITE_FORMSPREE_ID`; intercepts Formspree.
   Desktop 1440px + Pixel 390px, Chromium only. Includes an axe accessibility scan with reduced motion.
 - CI: `.github/workflows/ci.yml` runs lint, unit, build and browser tests on every push.
 

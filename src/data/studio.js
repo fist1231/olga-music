@@ -8,9 +8,8 @@ export const studio = {
   phoneHref: "tel:+17039191736",
   email: "olga_tislina@yahoo.com",
   location: "Falls Church City, VA 22046",
-  // Free email delivery for the contact form: get an access key at web3forms.com
-  // and put it in .env as VITE_WEB3FORMS_KEY (and in Vercel's environment variables).
-  web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || "",
+  // Free form backend: create a form at formspree.io and put its ID in .env as VITE_FORMSPREE_ID
+  formspreeId: import.meta.env.VITE_FORMSPREE_ID || "",
 };
 
 export const credentials = [
