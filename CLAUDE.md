@@ -17,6 +17,9 @@ art site (`../Olga_Website`), even though both use the same stack. See PLAN.md f
 - **All studio facts live in `src/data/studio.js`** (contact, tuition, calendar, policies, bio). Each school year,
   update `tuition` and `calendar` there **and** the pinned values in `e2e/content.spec.js`.
 - Menu links and tab titles: `src/data/nav.js`. Routes: `src/AppRoutes.jsx`.
+- Hosting: **Hostinger** (upload the contents of `dist/` to `public_html`). `public/.htaccess` handles page
+  routing and old-Weebly redirects there; `vercel.json` mirrors it for Vercel. Change both together
+  (`src/test/hosting.test.js` checks they match). `VITE_*` values from `.env` are baked in at build time.
 
 ## Design rules
 - Colors (`src/styles/global.css`): ivory `#faf8f3` page, white surfaces, piano black `#0e0e10`, ink `#1b1b1d`,

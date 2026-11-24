@@ -19,14 +19,15 @@ Nothing on the Weebly site or the domain has been changed.
       tuition preview, "Try a scale" keyboard, first-meeting call to action
 - [x] Lessons & tuition: studio/home toggle table, payment details, "tuition covers", calendar timeline, policy accordion
 - [x] About: bio, "A life at the piano" timeline, her quote; Contact: form + call/email card; 404 page
-- [x] Old Weebly addresses redirect to the new pages (`vercel.json`)
-- [x] 49 unit tests + 67 browser tests (desktop and phone), all passing; checked 3× for flakiness
+- [x] Old Weebly addresses redirect to the new pages (`public/.htaccess` for Hostinger, `vercel.json` for Vercel),
+      tested on a real Apache server; a unit test keeps the two in sync
+- [x] 52 unit tests + 67 browser tests (desktop and phone), all passing; checked 3× for flakiness
 - [x] Proved the tests catch mistakes: a changed price and a renamed menu link both made browser tests fail
 - [x] GitHub Actions workflow (`.github/workflows/ci.yml`)
 
 ## Confirm with Olga
-- [x] **Contact form:** Formspree form created and tested (form ID in local `.env`). Still to do: add
-      `VITE_FORMSPREE_ID` in Vercel's environment variables when the site is deployed.
+- [x] **Contact form:** Formspree form created and tested (form ID in local `.env`). Hostinger: nothing to set there,
+      the ID is built in from `.env` when you run `npm run build`.
 - [ ] The home page wording: "Private lessons for children and adults with a state-certified music educator, trained in the classical Russian
       piano school and teaching for more than 25 years." (based on her bio). Happy with it?
 - [ ] Does she want her phone and email shown on every page (footer)? They are public on the current site.
@@ -36,4 +37,4 @@ Nothing on the Weebly site or the domain has been changed.
 
 ## Next
 - [ ] Create the private GitHub repo and push (ask first), confirm the CI run is green
-- [ ] Vercel preview (ask first): one project, Vite preset, building the branch that has the site
+- [ ] Deploy on Hostinger: build locally (with `.env`), upload the contents of `dist/` (including `.htaccess`) to `public_html`

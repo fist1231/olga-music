@@ -30,4 +30,13 @@ Create a file named `.env` (it is not uploaded to GitHub):
 VITE_FORMSPREE_ID=your-form-id
 ```
 
+## Putting it online (Hostinger)
+1. Make sure `.env` (with `VITE_FORMSPREE_ID`) is in the project folder: the form ID is built into the site.
+2. Run `npm run check`, then `npm run build`.
+3. In Hostinger's File Manager (or FTP), upload **everything inside** the `dist/` folder into `public_html`,
+   replacing the old files. This includes the hidden `.htaccess` file. It makes pages work when opened directly
+   and redirects the old Weebly links (`/about.html` and so on). In File Manager, turn on "show hidden files" to see it.
+
+(`vercel.json` does the same job if the site is ever hosted on Vercel instead.)
+
 See `PLAN.md` for what's done and what's next.
