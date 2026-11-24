@@ -37,7 +37,7 @@ test("each page has its own browser-tab title", async ({ page }) => {
 });
 
 test("unknown addresses show the not-found page", async ({ page }) => {
-  await page.goto("/news.html");
+  await page.goto("/no-such-page");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page isn’t here.");
 });
 

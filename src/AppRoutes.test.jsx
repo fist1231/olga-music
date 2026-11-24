@@ -23,7 +23,7 @@ describe("routes", () => {
   });
 
   it("shows a helpful page for unknown addresses", () => {
-    renderAt("/news.html");
+    renderAt("/no-such-page");
     expect(screen.getByRole("heading", { level: 1, name: "This page isn’t here." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Go to the home page" })).toHaveAttribute("href", "/");
   });

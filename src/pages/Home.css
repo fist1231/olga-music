@@ -244,6 +244,11 @@
 }
 
 @media (max-width: 640px) {
+  /* phones don't show the typing letters */
+  .play-typing {
+    display: none;
+  }
+
   .ways-grid {
     grid-template-columns: 1fr;
   }

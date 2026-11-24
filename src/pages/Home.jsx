@@ -123,7 +123,8 @@ export default function Home() {
           <div>
             <h2 id="play-title">Try a scale.</h2>
             <p className="lede">
-              Tap the keys, or click the keyboard and type the letters shown. The sound plays only when you press a key.
+              Tap or click the keys to play. The sound plays only when you press a key.
+              <span className="play-typing"> On a computer, you can also click a key and then type the letters shown.</span>
             </p>
           </div>
           <MiniKeyboard />
