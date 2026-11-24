@@ -3,7 +3,7 @@ import { C_MAJOR_SCALE, OCTAVE, noteForKey } from "../lib/notes.js";
 import { playNote } from "../lib/synth.js";
 import "./MiniKeyboard.css";
 
-const spoken = (name) => name.replace("♯", " sharp ");
+const spoken = (name) => name.replace("♯", " sharp ");  // "C♯4" -> "C sharp 4" for screen readers
 
 // One playable octave. Silent until someone presses a key.
 // `play` is injectable so tests can check which frequency would sound.
@@ -70,7 +70,7 @@ export default function MiniKeyboard({ play = playNote }) {
               key={n.midi}
               type="button"
               className={`mk-key mk-white ${down.has(n.midi) ? "is-down" : ""}`}
-              aria-label={`${spoken(n.name)} (shortcut ${n.key.toUpperCase()})`}
+              aria-keyshortcuts={n.key.toUpperCase()}
               data-note={n.name}
               onPointerDown={(e) => {
                 if (e.pointerType !== "mouse" || e.button === 0) strike(n);
@@ -96,7 +96,8 @@ export default function MiniKeyboard({ play = playNote }) {
               type="button"
               className={`mk-key mk-black ${down.has(n.midi) ? "is-down" : ""}`}
               style={{ "--at": leftWhites, "--whites": whites.length }}
-              aria-label={`${spoken(n.name)} (shortcut ${n.key.toUpperCase()})`}
+              aria-label={spoken(n.name)}
+              aria-keyshortcuts={n.key.toUpperCase()}
               data-note={n.name}
               onPointerDown={(e) => {
                 if (e.pointerType !== "mouse" || e.button === 0) strike(n);
