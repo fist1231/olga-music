@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+.playwright-mcp/
+test-results/
+playwright-report/
+blob-report/

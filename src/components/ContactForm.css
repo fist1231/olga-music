@@ -1,0 +1,124 @@
+.cf {
+  display: grid;
+  gap: var(--s3);
+}
+
+.cf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.cf-field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.cf-field > label,
+.cf-field > span,
+.cf-field legend {
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.cf-field input:not([type="radio"]),
+.cf-field select,
+.cf-field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #c2bfb7;
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cf-field textarea {
+  resize: vertical;
+}
+
+.cf-field input:focus,
+.cf-field select:focus,
+.cf-field textarea:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 4px rgba(122, 31, 43, 0.16);
+}
+
+.has-error input,
+.has-error textarea {
+  border-color: #b3261e;
+}
+
+.cf-error {
+  font-size: var(--t-small);
+  color: #b3261e;
+}
+
+.cf-radios {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.cf-radios legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.cf-radios label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.cf-radios input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--burgundy);
+}
+
+.cf-alert {
+  padding: var(--s2);
+  border-radius: 10px;
+  background: #f6e9ea;
+  color: #5e1520;
+}
+
+.cf-alert a {
+  font-weight: 600;
+}
+
+.cf-submit {
+  justify-self: start;
+}
+
+.cf-done {
+  padding: var(--s6) 0;
+}
+
+.cf-done h2 {
+  font-size: var(--t-display);
+}
+
+.cf-done p {
+  margin-top: var(--s2);
+  font-size: var(--t-lede);
+  color: var(--graphite);
+}
+
+@media (max-width: 640px) {
+  .cf-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-submit {
+    justify-self: stretch;
+  }
+}

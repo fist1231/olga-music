@@ -1,0 +1,146 @@
+.about-hero {
+  padding-top: calc(var(--nav-h) + var(--s12));
+  padding-bottom: var(--s12);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--s8);
+  align-items: center;
+}
+
+.about-copy h1 {
+  font-size: var(--t-display);
+}
+
+.about-copy .lede {
+  margin-top: var(--s3);
+}
+
+.about-bio {
+  margin-top: var(--s3);
+  max-width: 36em;
+  color: #3a3a40;
+}
+
+.about-photo {
+  aspect-ratio: 622 / 900;
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  background: #1a1a1c;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Timeline drawn like notes climbing a staff */
+.path {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--s3);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s4);
+  counter-reset: none;
+}
+
+.path li {
+  position: relative;
+  padding-top: var(--s4);
+  border-top: 2px solid var(--black);
+}
+
+.path li::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 18px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  transform: rotate(-20deg);
+}
+
+.path-when {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.path p {
+  margin-top: var(--s1);
+  color: #3a3a40;
+}
+
+.about-path h2 {
+  font-size: var(--t-h2);
+  margin: var(--s3) 0 var(--s6);
+}
+
+.about-quote {
+  padding-block: var(--s12);
+}
+
+.about-quote blockquote {
+  margin: 0;
+}
+
+.about-quote blockquote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--t-display);
+  line-height: 1.08;
+  max-width: 16em;
+}
+
+.about-quote footer {
+  margin-top: var(--s3);
+  color: var(--graphite);
+}
+
+.about-creds {
+  list-style: none;
+  padding: 0;
+  margin: var(--s8) 0 var(--s6);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s2) var(--s6);
+}
+
+.about-creds li {
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.about-creds strong {
+  color: var(--burgundy);
+}
+
+@media (max-width: 900px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+    padding-top: calc(var(--nav-h) + var(--s6));
+  }
+
+  .about-photo {
+    max-width: 380px;
+  }
+
+  .path {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--s6);
+  }
+}
+
+@media (max-width: 560px) {
+  .path,
+  .about-creds {
+    grid-template-columns: 1fr;
+  }
+}

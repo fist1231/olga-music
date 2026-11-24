@@ -1,0 +1,254 @@
+/* Hero */
+.hero {
+  padding-top: calc(var(--nav-h) + var(--s8));
+  padding-bottom: var(--s8);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: end;
+  gap: var(--s8);
+}
+
+.hero h1 {
+  font-size: var(--t-hero);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.hero-lede {
+  margin-top: var(--s4);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s6);
+  padding-bottom: var(--s2);
+}
+
+/* The portrait sits in an arch, like a concert-hall window */
+.hero-portrait {
+  aspect-ratio: 574 / 760;
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  background: #e9e5dc;
+  box-shadow: 0 40px 70px -40px rgba(14, 14, 16, 0.55);
+}
+
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Credentials */
+.credentials {
+  padding-block: var(--s8);
+}
+
+.cred-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s4);
+}
+
+.cred-list li {
+  display: grid;
+  gap: 6px;
+  padding-left: var(--s2);
+  border-left: 1px solid var(--brass);
+}
+
+.cred-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--brass-light);
+}
+
+.cred-detail {
+  font-size: var(--t-small);
+  color: #c9c6bf;
+}
+
+/* Sections with a staff divider over the heading */
+.section h2 {
+  font-size: var(--t-h2);
+  margin-top: var(--s3);
+}
+
+.section .lede {
+  margin-top: var(--s2);
+}
+
+/* Two ways to learn */
+.ways-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.way {
+  padding: var(--s6);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.way h3 {
+  font-size: var(--t-h3);
+}
+
+.way p {
+  margin-top: var(--s1);
+  color: var(--graphite);
+}
+
+/* Tuition preview */
+.tuition-preview {
+  padding-top: 0;
+}
+
+.tp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--s4);
+  flex-wrap: wrap;
+}
+
+.tp-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.tp-card {
+  padding: var(--s4);
+  border-top: 3px solid var(--black);
+  background: var(--white);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 1px 0 var(--hairline);
+}
+
+.tp-minutes {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tp-minutes span {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--graphite);
+}
+
+.tp-card dl {
+  margin-top: var(--s3);
+  display: grid;
+  gap: var(--s1);
+}
+
+.tp-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-top: var(--s1);
+  border-top: 1px solid var(--hairline);
+}
+
+.tp-card dt {
+  color: var(--graphite);
+}
+
+.tp-card dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Play */
+.play-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--s8);
+  align-items: center;
+}
+
+.play h2 {
+  margin-top: 0;
+}
+
+/* First meeting */
+.first-meeting {
+  background: var(--burgundy);
+  color: var(--white);
+}
+
+.first-meeting .lede {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.first-meeting :focus-visible {
+  outline-color: var(--white);
+}
+
+.fm-inner h2 {
+  max-width: 14em;
+  margin-top: 0;
+  font-size: var(--t-display);
+}
+
+.fm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.fm-actions .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .play-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-portrait {
+    max-width: 420px;
+  }
+
+  .cred-list {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--s4);
+  }
+
+  .tp-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ways-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .way {
+    padding: var(--s4);
+  }
+}

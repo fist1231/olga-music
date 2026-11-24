@@ -1,0 +1,75 @@
+.keyband {
+  --key-w: 44px;
+  --key-h: 120px;
+  display: flex;
+  overflow: hidden;
+  background: var(--black);
+  padding-top: 6px; /* the dark "key slip" above the keys */
+  border-bottom: 6px solid var(--black);
+}
+
+.keyband-small {
+  --key-w: 22px;
+  --key-h: 44px;
+  padding-top: 0;
+  border-bottom-width: 0;
+}
+
+.keyband-octave {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+.kb-white {
+  width: var(--key-w);
+  height: var(--key-h);
+  background: linear-gradient(#ffffff, #f1eee6);
+  border-right: 1px solid #c9c4b8;
+  border-radius: 0 0 4px 4px;
+  transform-origin: top;
+}
+
+.kb-black {
+  position: absolute;
+  top: 0;
+  left: calc(var(--pos) * var(--key-w) - var(--key-w) * 0.3);
+  width: calc(var(--key-w) * 0.6);
+  height: calc(var(--key-h) * 0.62);
+  background: linear-gradient(#2a2a2e, #0b0b0c 70%);
+  border-radius: 0 0 3px 3px;
+  box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.08);
+}
+
+.keyband-small .kb-white {
+  border-right-color: #d8d3c8;
+}
+
+/* Opening arpeggio: each white key dips in turn, left to right. Only transform is animated. */
+.keyband-animate .kb-white {
+  animation: key-press 0.42s var(--ease) both;
+  animation-delay: calc(0.35s + var(--i) * 28ms);
+}
+
+@keyframes key-press {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  40% {
+    transform: scaleY(0.955);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keyband-animate .kb-white {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .keyband-large {
+    --key-w: 30px;
+    --key-h: 84px;
+  }
+}

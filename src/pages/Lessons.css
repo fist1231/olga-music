@@ -1,0 +1,133 @@
+.lessons-tuition {
+  padding-bottom: var(--s12);
+}
+
+.lt-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: var(--s8);
+  align-items: start;
+}
+
+.lt-facts {
+  padding: var(--s4);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.lt-facts dl {
+  display: grid;
+  gap: var(--s2);
+}
+
+.lt-facts dt {
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.lt-facts dd {
+  margin-top: 2px;
+}
+
+.lt-notes {
+  display: grid;
+  gap: var(--s2);
+  max-width: 46em;
+  margin-top: var(--s6);
+  color: #3a3a40;
+}
+
+.lt-covers {
+  margin-top: var(--s8);
+}
+
+.lt-covers h3 {
+  font-size: var(--t-h3);
+}
+
+.lt-covers ul {
+  margin-top: var(--s3);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s1) var(--s6);
+}
+
+.lt-covers li {
+  position: relative;
+  padding: var(--s1) 0 var(--s1) 22px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* a small note-head as the bullet */
+.lt-covers li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 10px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  transform: rotate(-20deg);
+}
+
+.lt-excluded {
+  margin-top: var(--s3);
+  color: var(--graphite);
+}
+
+.section-band {
+  padding-block: var(--s12);
+  background: var(--white);
+  border-block: 1px solid var(--hairline);
+}
+
+.section-band h2,
+.lessons-policy h2 {
+  font-size: var(--t-h2);
+  margin: var(--s3) 0 var(--s6);
+}
+
+.lessons-policy {
+  padding-block: var(--s12);
+}
+
+.lp-accept {
+  margin-top: var(--s4);
+  color: var(--graphite);
+  font-style: italic;
+}
+
+.lessons-cta {
+  padding-block: var(--s12);
+}
+
+.lc-inner h2 {
+  font-size: var(--t-display);
+}
+
+.lc-inner .lede {
+  margin-top: var(--s2);
+}
+
+.lc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+@media (max-width: 900px) {
+  .lt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lt-covers ul {
+    grid-template-columns: 1fr;
+  }
+}

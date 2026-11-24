@@ -1,0 +1,99 @@
+.cal-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.cal-ends p {
+  display: grid;
+}
+
+.cal-end-right {
+  text-align: right;
+}
+
+.cal-label {
+  font-size: var(--t-small);
+  color: var(--graphite);
+}
+
+.cal-date {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.cal-bar {
+  position: relative;
+  height: 14px;
+  margin-top: var(--s3);
+  background: var(--black);
+  border-radius: 999px;
+}
+
+.cal-break {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--brass);
+  border-radius: 999px;
+}
+
+.cal-months {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s1);
+  font-size: 0.75rem;
+  color: var(--graphite);
+}
+
+.cal-breaks-title {
+  margin-top: var(--s6);
+  font-size: var(--t-h3);
+}
+
+.cal-breaks {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--s2);
+}
+
+.cal-breaks li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cal-break-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brass);
+}
+
+.cal-breaks li > span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-summer {
+  margin-top: var(--s3);
+  color: var(--graphite);
+}
+
+@media (max-width: 520px) {
+  .cal-months span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  .cal-breaks li {
+    grid-template-columns: auto 1fr;
+  }
+
+  .cal-breaks li > span:last-child {
+    grid-column: 2;
+  }
+}

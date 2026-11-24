@@ -1,0 +1,70 @@
+.contact {
+  padding-bottom: var(--s16);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: var(--s8);
+  align-items: start;
+}
+
+.contact-direct {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+  background: var(--black);
+  color: #f2f0eb;
+  border-radius: var(--radius);
+}
+
+.contact-direct .staff {
+  margin-bottom: var(--s1);
+  color: var(--brass);
+}
+
+.direct-link {
+  display: grid;
+  gap: 2px;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--hairline-dark);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.direct-static {
+  border-bottom: 0;
+}
+
+.direct-label {
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--brass-light);
+}
+
+.direct-value {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+a.direct-link:hover .direct-value {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.contact-direct :focus-visible {
+  outline-color: var(--brass-light);
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-direct {
+    order: -1;
+  }
+}
