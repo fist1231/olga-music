@@ -3,8 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 4173;
 
 // Browser tests run against the real production build (vite build + vite preview).
-// A dummy Formspree ID is baked in at build time so the contact form really sends;
-// the tests intercept that request, so nothing ever reaches Formspree.
+// A dummy Web3Forms key is baked in at build time so the contact form really sends;
+// the tests intercept that request, so nothing ever reaches Web3Forms.
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -25,6 +25,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    env: { VITE_FORMSPREE_ID: "e2e-test-form" },
+    env: { VITE_WEB3FORMS_KEY: "e2e-test-key" },
   },
 });

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const FORMSPREE = "https://formspree.io/f/e2e-test-form";
+const WEB3FORMS = "https://api.web3forms.com/submit";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/contact");
@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test("asks for the missing details instead of sending", async ({ page }) => {
   let sent = false;
-  await page.route(FORMSPREE, (route) => {
+  await page.route(WEB3FORMS, (route) => {
     sent = true;
     return route.fulfill({ status: 200, body: "{}" });
   });
@@ -21,9 +21,9 @@ test("asks for the missing details instead of sending", async ({ page }) => {
 
 test("sends a completed form and confirms it", async ({ page }) => {
   let body = "";
-  await page.route(FORMSPREE, async (route) => {
+  await page.route(WEB3FORMS, async (route) => {
     body = route.request().postData() ?? "";
-    await route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+    await route.fulfill({ status: 200, contentType: "application/json", body: '{"success":true}' });
   });
 
   await page.getByLabel("Your name").fill("Anna Smith");
@@ -38,10 +38,11 @@ test("sends a completed form and confirms it", async ({ page }) => {
   expect(body).toContain("anna@example.com");
   expect(body).toContain("45 minutes");
   expect(body).toContain("In the studio");
+  expect(body).toContain("e2e-test-key");
 });
 
 test("keeps the message and explains when sending fails", async ({ page }) => {
-  await page.route(FORMSPREE, (route) => route.fulfill({ status: 500, body: "{}" }));
+  await page.route(WEB3FORMS, (route) => route.fulfill({ status: 500, body: "{}" }));
   await page.getByLabel("Your name").fill("Anna Smith");
   await page.getByLabel("Email", { exact: true }).fill("anna@example.com");
   await page.getByRole("button", { name: "Send message" }).click();

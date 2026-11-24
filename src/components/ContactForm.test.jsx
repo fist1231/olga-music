@@ -11,7 +11,7 @@ async function fillRequired(user) {
 describe("ContactForm", () => {
   it("shows errors for the required fields and focuses the first one", async () => {
     const user = userEvent.setup();
-    render(<ContactForm formspreeId="test123" />);
+    render(<ContactForm accessKey="test-key" />);
     await user.click(screen.getByRole("button", { name: "Send message" }));
 
     expect(screen.getByText("Enter your name.")).toBeInTheDocument();
@@ -22,7 +22,7 @@ describe("ContactForm", () => {
 
   it("explains how to write a valid email", async () => {
     const user = userEvent.setup();
-    render(<ContactForm formspreeId="test123" />);
+    render(<ContactForm accessKey="test-key" />);
     await user.type(screen.getByLabelText("Your name"), "Anna");
     await user.type(screen.getByLabelText("Email"), "anna@");
     await user.click(screen.getByRole("button", { name: "Send message" }));
@@ -32,7 +32,7 @@ describe("ContactForm", () => {
   it("does not send when the form isn't connected, and offers email and phone instead", async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, "fetch");
-    render(<ContactForm formspreeId="" />);
+    render(<ContactForm accessKey="" />);
     await fillRequired(user);
     await user.click(screen.getByRole("button", { name: "Send message" }));
 
@@ -43,10 +43,12 @@ describe("ContactForm", () => {
     expect(alert.querySelector('a[href^="tel:"]')).not.toBeNull();
   });
 
-  it("sends to Formspree and shows a confirmation", async () => {
+  it("sends through Web3Forms and shows a confirmation", async () => {
     const user = userEvent.setup();
-    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}", { status: 200 }));
-    render(<ContactForm formspreeId="test123" />);
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response('{"success":true}', { status: 200 }));
+    render(<ContactForm accessKey="test-key" />);
     await fillRequired(user);
     await user.click(screen.getByRole("radio", { name: "At our home" }));
     await user.click(screen.getByRole("button", { name: "Send message" }));
@@ -54,16 +56,39 @@ describe("ContactForm", () => {
     expect(await screen.findByRole("heading", { name: "Message sent." })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledOnce();
     const [url, options] = fetchSpy.mock.calls[0];
-    expect(url).toBe("https://formspree.io/f/test123");
+    expect(url).toBe("https://api.web3forms.com/submit");
     expect(options.method).toBe("POST");
+    expect(options.body.get("access_key")).toBe("test-key");
     expect(options.body.get("email")).toBe("anna@example.com");
+    expect(options.body.get("replyto")).toBe("anna@example.com");
     expect(options.body.get("location")).toBe("At our home");
+    expect(options.body.get("subject")).toContain("Anna Smith");
+    expect(options.body.has("botcheck")).toBe(false);
+  });
+
+  it("treats a Web3Forms 'success: false' reply as a failure", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response('{"success":false}', { status: 200 }));
+    render(<ContactForm accessKey="test-key" />);
+    await fillRequired(user);
+    await user.click(screen.getByRole("button", { name: "Send message" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("didn’t send");
+  });
+
+  it("silently drops submissions that tick the hidden spam trap", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const { container } = render(<ContactForm accessKey="test-key" />);
+    await fillRequired(user);
+    container.querySelector('input[name="botcheck"]').checked = true;
+    await user.click(screen.getByRole("button", { name: "Send message" }));
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("shows an error and keeps the form when sending fails", async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}", { status: 500 }));
-    render(<ContactForm formspreeId="test123" />);
+    render(<ContactForm accessKey="test-key" />);
     await fillRequired(user);
     await user.click(screen.getByRole("button", { name: "Send message" }));
 

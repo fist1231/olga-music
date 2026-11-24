@@ -7,7 +7,7 @@ Nothing on the Weebly site or the domain has been changed.
 - **Style:** "Concert grand": black and ivory like piano keys, burgundy accent, Cormorant Garamond headings.
 - **Photos:** only Olga (at the upright and at the grand piano). The students' group photo is not used.
 - **Sound:** a playable one-octave keyboard that is silent until someone presses a key.
-- **Contact:** Formspree form + tap-to-call / tap-to-email.
+- **Contact:** Web3Forms form (emails Olga) + tap-to-call / tap-to-email.
 - **Tests:** Vitest unit tests + Playwright browser tests (with accessibility scan), also on GitHub Actions.
 - **Hosting:** same as the art site: private GitHub repo, Vercel preview when approved.
 
@@ -20,12 +20,12 @@ Nothing on the Weebly site or the domain has been changed.
 - [x] Lessons & tuition: studio/home toggle table, payment details, "tuition covers", calendar timeline, policy accordion
 - [x] About: bio, "A life at the piano" timeline, her quote; Contact: form + call/email card; 404 page
 - [x] Old Weebly addresses redirect to the new pages (`vercel.json`)
-- [x] 49 unit tests + 67 browser tests (desktop and phone), all passing; checked 3× for flakiness
+- [x] 51 unit tests + 67 browser tests (desktop and phone), all passing; checked 3× for flakiness
 - [x] Proved the tests catch mistakes: a changed price and a renamed menu link both made browser tests fail
 - [x] GitHub Actions workflow (`.github/workflows/ci.yml`)
 
 ## Confirm with Olga
-- [ ] **Contact form:** create a free form at formspree.io; put its ID in `.env` as `VITE_FORMSPREE_ID=…`
+- [ ] **Contact form:** get a free access key at web3forms.com (with Olga's email); put it in `.env` as `VITE_WEB3FORMS_KEY=…`
       (and in Vercel's environment variables). Until then the form points people to email and phone.
 - [ ] The home page wording: "Private lessons for children and adults with a state-certified music educator, trained in the classical Russian
       piano school and teaching for more than 25 years." (based on her bio). Happy with it?
