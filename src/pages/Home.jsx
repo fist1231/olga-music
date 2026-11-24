@@ -20,8 +20,8 @@ export default function Home() {
           <div className="hero-copy">
             <motion.h1 {...rise(0.12)}>Classical piano lessons in Falls Church.</motion.h1>
             <motion.p className="lede hero-lede" {...rise(0.22)}>
-              Private lessons with a state-certified music educator, trained in the classical Russian piano school and
-              teaching for more than 25 years. In the studio or in your home.
+              Private lessons for children and adults with a state-certified music educator, trained in the classical
+              Russian piano school and teaching for more than 25 years. In the studio or in your home.
             </motion.p>
             <motion.div className="hero-actions" {...rise(0.3)}>
               <Link to="/contact" className="btn btn-primary">

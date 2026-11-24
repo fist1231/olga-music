@@ -7,7 +7,7 @@ art site (`../Olga_Website`), even though both use the same stack. See PLAN.md f
 ## Working with the user
 - The user is a student newer to git and the terminal: explain steps plainly.
 - Commit in small steps. **Ask before every `git push`** and before any Vercel deploy.
-- Don't invent facts about the studio (testimonials, student numbers, awards, adult lessons, prices). Content comes from
+- Don't invent facts about the studio (testimonials, student numbers, awards, prices). She teaches children and adults (confirmed by the user). Content comes from
   her current site; anything new goes on the "Confirm with Olga" list in PLAN.md.
 - No photos of children (her students) on the site.
 

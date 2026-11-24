@@ -27,7 +27,7 @@ Nothing on the Weebly site or the domain has been changed.
 ## Confirm with Olga
 - [ ] **Contact form:** create a free form at formspree.io; put its ID in `.env` as `VITE_FORMSPREE_ID=…`
       (and in Vercel's environment variables). Until then the form points people to email and phone.
-- [ ] The home page wording: "Private lessons with a state-certified music educator, trained in the classical Russian
+- [ ] The home page wording: "Private lessons for children and adults with a state-certified music educator, trained in the classical Russian
       piano school and teaching for more than 25 years." (based on her bio). Happy with it?
 - [ ] Does she want her phone and email shown on every page (footer)? They are public on the current site.
 - [ ] Is the "Arriving for lessons" policy title OK? (Her site lists these under "Additional notes".)
