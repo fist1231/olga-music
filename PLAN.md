@@ -25,7 +25,26 @@ Nothing on the Weebly site or the domain has been changed.
 - [x] Proved the tests catch mistakes: a changed price and a renamed menu link both made browser tests fail
 - [x] GitHub Actions workflow (`.github/workflows/ci.yml`)
 
+- [x] SEO: `robots.txt`, `sitemap.xml`, per-page titles/descriptions/canonical/social-preview tags, local-business
+      structured data (JSON-LD) and finished HTML per page (`scripts/prerender.mjs`); data in `src/data/seo.js`.
+      Domain is `https://olgatislinapianostudio.com` (no www; www redirects to it). Tested on a real Apache server.
+
+## SEO to do outside the code (the user)
+- [ ] Hostinger: turn on "Force HTTPS" and make sure the SSL certificate is active
+- [ ] Claim and complete the Google Business Profile; add the site to Google Search Console and Bing Webmaster Tools,
+      then submit `https://olgatislinapianostudio.com/sitemap.xml`
+- [ ] Same name, phone and address everywhere (Google, Yelp, MTNA/NVMTA teacher finder, Thumbtack)
+- [ ] Ask happy families for real Google reviews
+- [ ] When the domain moves from Weebly, keep the old addresses redirecting (already set up) and check Search Console
+
 ## Confirm with Olga
+- [ ] Which towns does she serve for in-home lessons (Arlington, Fairfax, Vienna…)? Needed for local search and for
+      the structured data (`areaServed`). Also lets us add a short "where I teach" section.
+- [ ] Is it OK to publish the studio's street address? Today only "Falls Church City, VA 22046" is shown.
+- [ ] Lesson hours (days/times), if she wants them public.
+- [ ] Links to her Google Business Profile / Facebook / MTNA teacher page (go in `sameAs` in `src/data/seo.js`).
+- [ ] Pages for "piano lessons for adults" and "piano lessons for children" would help ranking, but need her own
+      words (what she teaches, ages, how a first lesson works). Not written yet so nothing is invented.
 - [x] **Contact form:** Formspree form created and tested (form ID in local `.env`). Hostinger: nothing to set there,
       the ID is built in from `.env` when you run `npm run build`.
 - [ ] The home page wording: "Private lessons for children and adults with a state-certified music educator, trained in the classical Russian

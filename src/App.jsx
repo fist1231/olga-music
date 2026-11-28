@@ -4,16 +4,16 @@ import { AnimatePresence, motion } from "motion/react";
 import Nav from "./components/Nav.jsx";
 import Footer from "./components/Footer.jsx";
 import AppRoutes from "./AppRoutes.jsx";
-import { notFoundTitle, titles } from "./data/nav.js";
+import { useSeo } from "./lib/useSeo.js";
 
 export default function App() {
   const location = useLocation();
 
-  // Start each page at the top and set the browser tab title.
+  // Start each page at the top, and keep the tab title and search tags up to date.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = titles[location.pathname] || notFoundTitle;
   }, [location.pathname]);
+  useSeo(location.pathname);
 
   return (
     <>
