@@ -39,10 +39,10 @@ export default function Home() {
             transition={{ delay: 0.15, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <img
-              src="/images/olga-upright.webp"
-              alt="Olga Tislina seated at an upright piano"
-              width="574"
-              height="800"
+              src="/images/olga_music.jpeg"
+              alt="Olga Tislina playing the piano"
+              width="2316"
+              height="3088"
               fetchPriority="high"
             />
           </motion.figure>

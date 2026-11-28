@@ -24,8 +24,10 @@
 .about-photo {
   aspect-ratio: 622 / 900;
   overflow: hidden;
-  border-radius: 999px 999px 18px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
   background: #1a1a1c;
+  box-shadow: 0 24px 48px -36px rgba(14, 14, 16, 0.55);
 }
 
 .about-photo img {

@@ -31,11 +31,12 @@
   padding-bottom: var(--s2);
 }
 
-/* The portrait sits in an arch, like a concert-hall window */
+/* A restrained editorial frame keeps the portrait formal and clear. */
 .hero-portrait {
   aspect-ratio: 574 / 760;
   overflow: hidden;
-  border-radius: 999px 999px 18px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
   background: #e9e5dc;
   box-shadow: 0 40px 70px -40px rgba(14, 14, 16, 0.55);
 }
