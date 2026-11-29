@@ -12,7 +12,7 @@ export const pages = [
     path: "/",
     title: titles["/"],
     description:
-      "Classical piano lessons for children and adults in Falls Church, VA with Olga Tislina, a state-certified music educator teaching for 25+ years. In-studio or in-home.",
+      "Classical piano lessons for children and adults in Falls Church, VA with Olga Tislina, a state-certified music educator teaching for 25+ years.",
   },
   {
     path: "/lessons",
@@ -41,7 +41,7 @@ const notFoundPage = { path: null, title: notFoundTitle, description: "This page
 
 // ---- Structured data -------------------------------------------------------------------------------------------
 
-const ratesNumbers = tuition.rates.flatMap((r) => [r.studio, r.home]);
+const ratesNumbers = tuition.rates.flatMap((r) => [r.studio]);
 
 function organization() {
   return {

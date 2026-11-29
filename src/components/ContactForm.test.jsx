@@ -48,7 +48,6 @@ describe("ContactForm", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}", { status: 200 }));
     render(<ContactForm formspreeId="test123" />);
     await fillRequired(user);
-    await user.click(screen.getByRole("radio", { name: "At our home" }));
     await user.click(screen.getByRole("button", { name: "Send message" }));
 
     expect(await screen.findByRole("heading", { name: "Message sent." })).toBeInTheDocument();
@@ -57,7 +56,6 @@ describe("ContactForm", () => {
     expect(url).toBe("https://formspree.io/f/test123");
     expect(options.method).toBe("POST");
     expect(options.body.get("email")).toBe("anna@example.com");
-    expect(options.body.get("location")).toBe("At our home");
   });
 
   it("shows an error and keeps the form when sending fails", async () => {

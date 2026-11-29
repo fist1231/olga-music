@@ -14,13 +14,6 @@ test.describe("Lessons page facts", () => {
     await expect(page.getByTestId("price-60")).toHaveText("$400");
   });
 
-  test("shows the 2026–2027 in-home tuition", async ({ page }) => {
-    await page.getByRole("button", { name: "At your home" }).click();
-    await expect(page.getByTestId("price-30")).toHaveText("$252");
-    await expect(page.getByTestId("price-45")).toHaveText("$340");
-    await expect(page.getByTestId("price-60")).toHaveText("$440");
-  });
-
   test("shows the school-year dates and breaks", async ({ page }) => {
     const main = page.getByRole("main");
     await expect(main).toContainText("September 1, 2026");
@@ -42,7 +35,7 @@ test.describe("Lessons page facts", () => {
 test("the home page shows the same tuition as the Lessons page", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");
-  for (const price of ["$212/mo", "$252/mo", "$300/mo", "$340/mo", "$400/mo", "$440/mo"]) {
+  for (const price of ["$212/mo", "$300/mo", "$400/mo"]) {
     await expect(main).toContainText(price);
   }
 });

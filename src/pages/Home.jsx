@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import KeyBand from "../components/KeyBand.jsx";
 import MiniKeyboard from "../components/MiniKeyboard.jsx";
 import Staff from "../components/Staff.jsx";
-import { credentials, formatMoney, lessonPlaces, studio, tuition } from "../data/studio.js";
+import { credentials, formatMoney, studio, tuition } from "../data/studio.js";
 import "./Home.css";
 
 const rise = (delay) => ({
@@ -21,7 +21,7 @@ export default function Home() {
             <motion.h1 {...rise(0.12)}>Classical piano lessons in Falls Church.</motion.h1>
             <motion.p className="lede hero-lede" {...rise(0.22)}>
               Private lessons for children and adults with a state-certified music educator, trained in the classical
-              Russian piano school and teaching for more than 25 years. In the studio or in your home.
+              Russian piano school and teaching for more than 25 years. In her home studio in Falls Church.
             </motion.p>
             <motion.div className="hero-actions" {...rise(0.3)}>
               <Link to="/contact" className="btn btn-primary">
@@ -64,22 +64,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section ways" aria-labelledby="ways-title">
-        <div className="container">
-          <Staff />
-          <h2 id="ways-title">Two ways to learn.</h2>
-          <p className="lede">Weekly private lessons of 30, 45, or 60 minutes, depending on the student’s age and level.</p>
-          <div className="ways-grid">
-            {lessonPlaces.map((p) => (
-              <article key={p.id} className="way">
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section tuition-preview" aria-labelledby="tp-title">
         <div className="container">
           <div className="tp-head">
@@ -104,12 +88,8 @@ export default function Home() {
                 </p>
                 <dl>
                   <div>
-                    <dt>In the studio</dt>
+                    <dt>Monthly</dt>
                     <dd>{formatMoney(r.studio)}/mo</dd>
-                  </div>
-                  <div>
-                    <dt>At your home</dt>
-                    <dd>{formatMoney(r.home)}/mo</dd>
                   </div>
                 </dl>
               </li>

@@ -38,8 +38,6 @@ Nothing on the Weebly site or the domain has been changed.
 - [ ] When the domain moves from Weebly, keep the old addresses redirecting (already set up) and check Search Console
 
 ## Confirm with Olga
-- [ ] Which towns does she serve for in-home lessons (Arlington, Fairfax, Vienna…)? Needed for local search and for
-      the structured data (`areaServed`). Also lets us add a short "where I teach" section.
 - [ ] Is it OK to publish the studio's street address? Today only "Falls Church City, VA 22046" is shown.
 - [ ] Lesson hours (days/times), if she wants them public.
 - [ ] Links to her Google Business Profile / Facebook / MTNA teacher page (go in `sameAs` in `src/data/seo.js`).
