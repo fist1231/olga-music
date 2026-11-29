@@ -13,8 +13,7 @@ export default function Lessons() {
         <header className="page-head">
           <h1>Lessons &amp; tuition</h1>
           <p>
-            Weekly private lessons, {tuition.year}. Choose where lessons happen to see the monthly tuition for each lesson
-            length.
+            Weekly private lessons, {tuition.year}. Monthly tuition for each lesson length.
           </p>
         </header>
       </div>

@@ -67,15 +67,6 @@ export default function ContactForm({ formspreeId = studio.formspreeId }) {
             <option>60 minutes</option>
           </select>
         </label>
-        <fieldset className="cf-field cf-radios">
-          <legend>Where would lessons be?</legend>
-          {["In the studio", "At our home", "Not sure yet"].map((v, i) => (
-            <label key={v}>
-              <input type="radio" name="location" value={v} defaultChecked={i === 2} />
-              <span>{v}</span>
-            </label>
-          ))}
-        </fieldset>
       </div>
       <Field
         label="Message (optional)"

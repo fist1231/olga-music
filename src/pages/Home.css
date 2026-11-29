@@ -91,30 +91,6 @@
   margin-top: var(--s2);
 }
 
-/* Two ways to learn */
-.ways-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s3);
-  margin-top: var(--s6);
-}
-
-.way {
-  padding: var(--s6);
-  background: var(--white);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-}
-
-.way h3 {
-  font-size: var(--t-h3);
-}
-
-.way p {
-  margin-top: var(--s1);
-  color: var(--graphite);
-}
-
 /* Tuition preview */
 .tuition-preview {
   padding-top: 0;
@@ -250,11 +226,4 @@
     display: none;
   }
 
-  .ways-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .way {
-    padding: var(--s4);
-  }
 }

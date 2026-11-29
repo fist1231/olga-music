@@ -30,14 +30,12 @@ test("sends a completed form and confirms it", async ({ page }) => {
   await page.getByLabel("Email", { exact: true }).fill("anna@example.com");
   await page.getByLabel("Student’s age (optional)").fill("8");
   await page.getByLabel("Lesson length").selectOption("45 minutes");
-  await page.getByRole("radio", { name: "In the studio" }).check();
   await page.getByLabel("Message (optional)").fill("Beginner, weekday afternoons.");
   await page.getByRole("button", { name: "Send message" }).click();
 
   await expect(page.getByRole("heading", { name: "Message sent." })).toBeVisible();
   expect(body).toContain("anna@example.com");
   expect(body).toContain("45 minutes");
-  expect(body).toContain("In the studio");
 });
 
 test("keeps the message and explains when sending fails", async ({ page }) => {

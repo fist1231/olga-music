@@ -44,7 +44,7 @@ describe("search engine data", () => {
     expect(business.telephone).toBe("+1-703-919-1736");
     expect(studio.phoneHref).toBe("tel:+17039191736");
     expect(business.address).toMatchObject({ addressLocality: "Falls Church", addressRegion: "VA", postalCode: "22046" });
-    expect(business.priceRange).toBe("$212–$440 per month");
+    expect(business.priceRange).toBe("$212–$400 per month");
     expect(person.name).toBe(studio.teacher);
   });
 

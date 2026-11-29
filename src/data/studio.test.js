@@ -9,15 +9,8 @@ describe("tuition", () => {
     expect(tuition.rates.map((r) => r.minutes)).toEqual([30, 45, 60]);
   });
 
-  it("has a whole-dollar studio and home rate for every length", () => {
-    for (const r of tuition.rates) {
-      expect(Number.isInteger(r.studio)).toBe(true);
-      expect(Number.isInteger(r.home)).toBe(true);
-    }
-  });
-
-  it("charges more for in-home lessons than in-studio ones", () => {
-    for (const r of tuition.rates) expect(r.home).toBeGreaterThan(r.studio);
+  it("has a whole-dollar rate for every length", () => {
+    for (const r of tuition.rates) expect(Number.isInteger(r.studio)).toBe(true);
   });
 
   it("charges more for longer lessons", () => {

@@ -4,20 +4,6 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/lessons");
 });
 
-test("the tuition toggle switches between studio and home prices", async ({ page }) => {
-  const studio = page.getByRole("button", { name: "In the studio" });
-  const home = page.getByRole("button", { name: "At your home" });
-  await expect(studio).toHaveAttribute("aria-pressed", "true");
-
-  await home.click();
-  await expect(home).toHaveAttribute("aria-pressed", "true");
-  await expect(studio).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByTestId("price-30")).toHaveText("$252");
-
-  await studio.click();
-  await expect(page.getByTestId("price-30")).toHaveText("$212");
-});
-
 test("policy sections open and close with the keyboard", async ({ page }) => {
   const cancellations = page.getByRole("button", { name: "Cancellations & make-ups" });
   await expect(cancellations).toHaveAttribute("aria-expanded", "false");

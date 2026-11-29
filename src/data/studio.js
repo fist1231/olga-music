@@ -25,11 +25,6 @@ export const lessonPlaces = [
     title: "In the studio",
     text: "Lessons at Olga’s home studio in the City of Falls Church.",
   },
-  {
-    id: "home",
-    title: "In your home",
-    text: "Olga comes to the student’s house for the lesson.",
-  },
 ];
 
 // Monthly tuition, 2026–2027. Rates are in US dollars per month.
@@ -44,14 +39,13 @@ export const tuition = {
   lateFeePercent: 10,
   paymentMethods: ["Bank transfer (Zelle preferred)", "Venmo", "Check"],
   rates: [
-    { minutes: 30, studio: 212, home: 252 },
-    { minutes: 45, studio: 300, home: 340 },
-    { minutes: 60, studio: 400, home: 440 },
+    { minutes: 30, studio: 212 },
+    { minutes: 45, studio: 300 },
+    { minutes: 60, studio: 400 },
   ],
   notes: [
     "Tuition is spread evenly over the academic year: the total annual tuition is divided into 9 equal monthly payments, so the monthly amount stays the same whether a month has two, three, four, or five scheduled lessons.",
     "Depending on the student’s age and level, weekly private lessons are 30, 45, or 60 minutes. Students entering their second year of piano study are encouraged to enroll in 45-minute lessons.",
-    "For in-home lessons with multiple students, the second student and each additional student are charged the in-studio rate.",
   ],
   covers: [
     "The student’s weekly lessons",
